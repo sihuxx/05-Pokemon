@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>포켓몬 도감</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link
+      rel="shortcut icon"
+      href="./images/favicon.webp"
+      type="image/x-icon"
+    />
+  </head>
+
+  <body>
+    <div class="loading-ani">
+      <img src="./images/pokemonBall.png" class="pokemon-ball" />
+      <div class="text-box">
+        <h1>포켓몬 도감에 오신 걸 환영합니다!</h1>
+        <button class="start-btn">시작하기</button>
+      </div>
+    </div>
+    <header>
+      <img src="./images/pokemonBall.png" alt="logo">
+      <div class="btn-box">
+        <button class="type-btn grass">풀</button>
+        <button class="type-btn fire">불꽃</button>
+        <button class="type-btn water">물</button>
+        <button class="type-btn electric">전기</button>
+        <button class="type-btn poison">독</button>
+        <button class="type-btn all">전체</button>
+      </div>
+    </header>
+    <div class="body-contianer">
+      <div id="list"></div>
+    </div>
+    <script src="./script/scirpt-type.js"></script>
+  </body>
+</html>

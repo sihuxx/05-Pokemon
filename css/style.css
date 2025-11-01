@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-decoration: none;
+  box-sizing: border-box;
+  color: inherit;
+  font-family: font;
+}
+
+@font-face {
+  font-family: "font";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/GabiaOndam-Regular.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+
+body {
+  background-image: url(https://p4.wallpaperbetter.com/wallpaper/850/484/15/pokeball-pokemon-wallpaper-preview.jpg);
+  background-repeat: no-repeat;
+  background-size: 100vw;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  width: 100%;
+  height: 80px;
+  padding: 0 100px;
+  z-index: 100;
+  position: fixed;
+  transition: .3s;
+
+  & img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.body-contianer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(201, 201, 201, 0.3);
+  backdrop-filter: blur(3px);
+  padding: 100px 100px;
+  gap: 100px;
+
+  & > h1 {
+    font-size: 60px;
+    color: white;
+  }
+}
+
+#list {
+  display: grid;
+  gap: 50px;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+
+.card {
+  display: flex;
+  padding: 15px 20px;
+  gap: 15px;
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 15px;
+  background-color: rgba(250, 250, 250, 0.9);
+  box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+
+  &:hover {
+    scale: 1.025;
+    background-color: rgb(250, 250, 250);
+  }
+
+  & img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+  }
+
+  & h1 {
+    font-size: 25px;
+    color: #000000;
+  }
+  & p {
+    font-size: 15px;
+    color: #333;
+    text-align: center;
+  }
+  & h3 {
+    font-size: 30px;
+    font-weight: bold;
+  }
+  & h6 {
+    font-size: 20px;
+    color: #979797;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* 버튼 박스 */
+
+.btn-box { 
+  display: flex;
+  gap: 15px;
+
+  & .type-btn {
+    width: 80px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-radius: 5px;
+    border: 0;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+
+    &:hover {
+      font-size: 20px;
+    }
+  }
+}
+
+/* 로딩 애니메이션 */
+
+.loading-ani {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  background-color: rgb(255, 255, 255);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+  padding: 100px;
+}
+
+.text-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+
+  & h1 {
+    animation: textOpacity 1.5s 5s forwards;
+    opacity: 0;
+    color: #333;
+  }
+  & button {
+    visibility: hidden;
+    animation: textOpacity 1.5s 6.5s forwards;
+    opacity: 0;
+    border: 0;
+    background-color: rgb(233, 58, 58);
+    border-radius: 10px;
+    color: white;
+    font-size: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+}
+
+.pokemon-ball {
+  width: 150px;
+  height: 150px;
+  animation: ballMove 5s forwards;
+}
+
+@keyframes ballMove {
+  0% {
+    margin-left: 0;
+    transform: rotate(0deg);
+  }
+  100% {
+    margin-left: 750px;
+    transform: rotate(1440deg);
+  }
+}
+
+@keyframes textOpacity {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes loadDelete {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-100vh);
+  }
+}
